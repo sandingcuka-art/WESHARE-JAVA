@@ -1,8 +1,6 @@
 # WESHARE
 
-WeShare is a Java expense-sharing application inspired by the concept of tracking shared expenses and settling balances between people.
-
-This project was developed as an independent portfolio project to practice Java backend development, REST API design, database integration, automated testing, and deployment.
+WeShare is a Java expense-sharing application inspired by tracking shared expenses and settling balances between people. This repository presents the project as a personal portfolio piece for Java backend development, REST API testing, GUI automation, and test reporting.
 
 ## Features
 
@@ -23,6 +21,7 @@ This project was developed as an independent portfolio project to practice Java 
 - JUnit 5
 - Mockito
 - REST Assured
+- Selenium WebDriver or Playwright for Java
 - Docker
 - Swagger/OpenAPI
 
@@ -200,6 +199,61 @@ GUI tests should follow Page Object or Screen Play patterns so UI locators and b
 ```text
 Test data → Browser action → UI assertion → Backend/API verification
 ```
+
+## Personal Portfolio Scope
+
+This is a personal Java portfolio project for demonstrating practical software testing and automation skills.
+
+### Goals
+
+- Automate the complete public API
+- Automate critical user journeys through the GUI
+- Apply clean, maintainable test architecture
+- Generate local HTML test reports
+- Document defects with reproducible evidence
+- Demonstrate unit, integration, API, and GUI testing
+
+### Proposed Project Structure
+
+```text
+weshare-java/
+├── src/
+│   ├── main/java/
+│   └── test/java/
+├── weshare-api-tests/
+├── weshare-gui-tests/
+└── README.md
+```
+
+### API Test Coverage
+
+Use JUnit 5 and REST Assured or Spring's test client to cover:
+
+- HTTP status codes and response headers
+- JSON response bodies
+- Validation and error responses
+- Authentication and authorization
+- Database side effects
+- Invalid input and negative scenarios
+- Complete API operation coverage
+
+### GUI Test Coverage
+
+Use Selenium WebDriver or Playwright for Java to cover:
+
+- Login and logout
+- Creating users
+- Creating and splitting expenses
+- Viewing balances
+- Requesting payments
+- Settling payments
+- Empty, invalid, and error states
+
+Use Page Objects or the Screen Play pattern to keep browser locators and workflows maintainable.
+
+### Test Reports
+
+Generate local HTML reports using Maven Surefire, Gradle Test reports, Allure Report, or Extent Reports. Reports should include test names, statuses, execution time, GUI screenshots, and relevant failure details.
 
 ## Project Goals
 

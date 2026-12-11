@@ -2,6 +2,81 @@
 
 WeShare is a Java expense-sharing application inspired by tracking shared expenses and settling balances between people. This repository presents the project as a personal portfolio piece for Java backend development, REST API testing, GUI automation, and test reporting.
 
+## Project Structure
+
+The repository is planned as a Java application with separate automated test areas:
+
+```text
+WESHARE-JAVA/
+├── src/
+│   ├── main/
+│   │   ├── java/             # Spring application source code
+│   │   └── resources/        # Configuration and database settings
+│   └── test/
+│       └── java/             # Unit and integration tests
+├── api-tests/                # REST API test project
+├── gui-tests/                # Selenium or Playwright GUI test project
+├── .github/                  # GitHub configuration and workflows
+├── pom.xml or build.gradle   # Maven or Gradle build configuration
+└── README.md
+```
+
+The source and test folders can be added as the application is implemented. The API and GUI tests should remain separate so that they can be run independently.
+
+## Running the Application Without Docker
+
+Docker is not required. The application can run directly with Java and either Maven or Gradle.
+
+### Prerequisites
+
+- JDK 17 or later
+- Maven or Gradle
+- PostgreSQL, or H2 for local development and tests
+
+### Start with H2
+
+For a simple local setup, configure Spring Boot to use an embedded H2 database and run:
+
+```bash
+./mvnw spring-boot:run
+```
+
+For a Gradle project:
+
+```bash
+./gradlew bootRun
+```
+
+If the project is using Maven without the wrapper:
+
+```bash
+mvn spring-boot:run
+```
+
+The application will normally be available at `http://localhost:8080`, while Swagger/OpenAPI may be available at `http://localhost:8080/swagger-ui.html` depending on the Spring configuration.
+
+### Start with PostgreSQL
+
+For PostgreSQL, configure `spring.datasource.url`, `spring.datasource.username`, and `spring.datasource.password` through environment variables or `application.properties`.
+
+For example:
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/weshare
+spring.datasource.username=weshare
+spring.datasource.password=weshare
+spring.jpa.hibernate.ddl-auto=update
+```
+
+## Optional Docker Setup
+
+Docker can be used to package or run the application, but it is not required for local Java development.
+
+```bash
+docker build -t weshare-java .
+docker run -p 8080:8080 weshare-java
+```
+
 ## Features
 
 - Create and manage users
